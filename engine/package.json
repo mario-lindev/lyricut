@@ -1,0 +1,1 @@
+{"name":"lyricut-engine","private":true,"type":"module","dependencies":{"three":"^0.170.0","playwright-core":"^1.49.0","lucide-static":"^0.468.0","@fontsource/montserrat":"^5.0.0","@fontsource/inter":"^5.0.0","@fontsource/anton":"^5.0.0","@fontsource/bebas-neue":"^5.0.0","@fontsource/permanent-marker":"^5.0.0","@fontsource/rubik-bubbles":"^5.0.0","@fontsource/chango":"^5.0.0"}}

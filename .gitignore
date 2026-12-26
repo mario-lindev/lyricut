@@ -1,0 +1,4 @@
+node_modules/
+engine/matte
+.DS_Store
+__pycache__/
