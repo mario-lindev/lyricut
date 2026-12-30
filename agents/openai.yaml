@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lyricut"
+  short_description: "Beat-synced, lyric-driven video edits from your clips and song"
+  default_prompt: "Use $lyricut to make an edit from my clips and song."

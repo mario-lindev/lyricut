@@ -1,6 +1,6 @@
 ---
 name: lyricut
-description: Make a short, beat-synced, lyric-driven video edit (basketball/music TikTok edits - words typing on with the song, every lyric illustrated literally, whip-blur and flash transitions, fake app screens, collage cards, cut-out stickers), rendered locally from the user's own clips and song. Use whenever the user types /lyricut, asks for a lyricut edit, or wants a player edit, hype edit, sports edit, lyric edit or fan edit cut to a song "like those", even if they don't name the style.
+description: Make a short, beat-synced, lyric-driven video edit (basketball/music TikTok edits - words typing on with the song, every lyric illustrated literally, whip-blur and flash transitions, fake app screens, collage cards, cut-out stickers), rendered locally from the user's own clips and song. Use whenever the user types /lyricut or $lyricut, asks for a lyricut edit, or wants a player edit, hype edit, sports edit, lyric edit or fan edit cut to a song "like those", even if they don't name the style.
 ---
 
 # Lyricut edit
@@ -9,7 +9,7 @@ The style in one line: **the video acts out the song.** Every lyric line gets it
 
 ## 1. Look at the references first, every time
 
-The seven original edits are in `references/edits/`, with timestamped-order frame sheets in `references/sheets/`. Before planning anything, Read the sheets for the three primary edits:
+The seven original edits are in `references/edits/`, with timestamped-order frame sheets in `references/sheets/`. Before planning anything, open and look at (Claude Code: Read; Codex: view_image) the sheets for the three primary edits:
 
 - `sheets/shai-01..03.jpg`
 - `sheets/kyrie-01..03.jpg`
@@ -40,7 +40,7 @@ Speech recognition mishears sung and rapped words. Treat its **timings** as good
 
 ## 4. Storyboard from the lyrics
 
-Before writing the spec, write a table: time range, lyric, picture, look, transition. For each line ask "what would literally show this?" The reference edits did this: "dollar" brings in a banknote with the player's face, "dime" a coin, "I'm a dog" a dog-filter meme on a pin board, "sign" a highlighted word in a fake post, "suspensions" a black-and-white ball hanging in the air, "lesson in mishap prevention" a dictionary definition card. This literal wit is what separates the style from a generic montage, so find at least three such moments. Stickers and props the user doesn't have can be drawn with PIL or sourced by the user.
+Before writing `edit.js`, write a table: time range, lyric, picture, look, transition. For each line ask "what would literally show this?" The reference edits did this: "dollar" brings in a banknote with the player's face, "dime" a coin, "I'm a dog" a dog-filter meme on a pin board, "sign" a highlighted word in a fake post, "suspensions" a black-and-white ball hanging in the air, "lesson in mishap prevention" a dictionary definition card. This literal wit is what separates the style from a generic montage, so find at least three such moments. Stickers and props the user doesn't have can be drawn with PIL or sourced by the user.
 
 Show the table to the user if they are there to react; otherwise go on.
 
@@ -48,7 +48,9 @@ Show the table to the user if they are there to react; otherwise go on.
 
 The renderer in `engine/` is a small 3D compositor: layers and letters live in 3D space, a real camera moves through them, and every frame averages 14-64 in-between moments, which gives true motion blur. Read `references/engine.md` and `examples/demo-edit.js`, then write `edit.js` in the project folder.
 
-First use on a machine (macOS, Node, ffmpeg, Google Chrome): if `engine/node_modules` is missing run `npm install` in `engine/`; if `engine/matte` is missing run `swiftc -O matte.swift -o matte` there.
+First use on a machine: if `engine/node_modules` or `engine/matte` is missing, run `npm ci` and `swiftc -O matte.swift -o matte` in `engine/` (`install.sh` does both, and lists what the machine needs).
+
+Rendering launches Google Chrome, and the first `analyze.py` run downloads Python packages and a speech model. In a sandboxed session (Codex by default) these can be blocked: ask for permission to run those commands outside the sandbox rather than working around it.
 
 ```bash
 node SKILL/engine/render.mjs edit.js --still 2.4 -o check.png
@@ -60,7 +62,7 @@ The kit covers the recurring moments. When a lyric needs something else (a defin
 
 ## 6. Judge it in motion, at full size
 
-Contact-sheet thumbnails hide exactly what makes an edit look amateur, so they are not enough. For every transition, word hit and screen move, make a `--strip` and Read it next to the same kind of moment from a primary reference:
+Contact-sheet thumbnails hide exactly what makes an edit look amateur, so they are not enough. For every transition, word hit and screen move, make a `--strip` and look at it next to the same kind of moment from a primary reference:
 
 ```bash
 ffmpeg -ss 0.75 -i SKILL/references/edits/curry.mp4 -vf "scale=480:-1,tile=4x3" -frames:v 1 ref.jpg
